@@ -1,0 +1,10 @@
+✓ fastapi
+✓ uvicorn[standard]
+✓ pydantic>=2.0
+✓ aiohttp
+✓ httpx
+✓ beautifulsoup4
+✓ lxml
+✓ numpy
+✓ python-multipart
+✓ requests

@@ -1,0 +1,28 @@
+Testing imports...
+ERROR: No module named 'pydantic_core._pydantic_core'
+Traceback (most recent call last):
+  File "G:\PycharmProjects\smart_crawler\simple_test.py", line 14, in <module>
+    import fastapi
+  File "G:\lib\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "G:\lib\fastapi\applications.py", line 7, in <module>
+    from fastapi import routing
+  File "G:\lib\fastapi\routing.py", line 43, in <module>
+    from fastapi import params
+  File "G:\lib\fastapi\params.py", line 7, in <module>
+    from fastapi.exceptions import FastAPIDeprecationWarning
+  File "G:\lib\fastapi\exceptions.py", line 5, in <module>
+    from pydantic import BaseModel, create_model
+  File "G:\lib\pydantic\__init__.py", line 5, in <module>
+    from ._migration import getattr_migration
+  File "G:\lib\pydantic\_migration.py", line 4, in <module>
+    from pydantic.warnings import PydanticDeprecatedSince20
+  File "G:\lib\pydantic\warnings.py", line 5, in <module>
+    from .version import version_short
+  File "G:\lib\pydantic\version.py", line 7, in <module>
+    from pydantic_core import __version__ as __pydantic_core_version__
+  File "G:\lib\pydantic_core\__init__.py", line 8, in <module>
+    from ._pydantic_core import (
+    ...<21 lines>...
+    )
+ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'

@@ -1,0 +1,2 @@
+Install results: {'gtts': 'ALREADY_INSTALLED', 'deep-translator': 'ALREADY_INSTALLED'}
+Import test: {'gtts': 'OK at G:\\Programs\\Python\\Python312\\Lib\\site-packages\\gtts\\__init__.py', 'deep_translator': 'OK at G:\\Programs\\Python\\Python312\\Lib\\site-packages\\deep_translator\\__init__.py'}

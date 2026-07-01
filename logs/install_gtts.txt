@@ -1,0 +1,33 @@
+Installing gtts...
+  OK (code=0)
+  OUT: Using cached gTTS-2.5.4-py3-none-any.whl (29 kB)
+  OUT: Using cached click-8.1.8-py3-none-any.whl (98 kB)
+  OUT: Installing collected packages: click, gtts
+  OUT:   Attempting uninstall: click
+  OUT:     Found existing installation: click 8.4.2
+  OUT:     Uninstalling click-8.4.2:
+  OUT:       Successfully uninstalled click-8.4.2
+  OUT: Successfully installed click-8.1.8 gtts-2.5.4
+  ERR: WARNING: The script gtts-cli.exe is installed in 'G:\Programs\Python\Python312\Scripts' which is not on PATH.
+  ERR:   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  ERR: 
+  ERR: [notice] A new release of pip is available: 25.0.1 -> 26.1.2
+  ERR: [notice] To update, run: G:\Programs\Python\Python312\python.exe -m pip install --upgrade pip
+
+Installing deep-translator...
+  OK (code=0)
+  OUT: Requirement already satisfied: typing-extensions>=4.0.0 in g:\programs\python\python312\lib\site-packages (from beautifulsoup4<5.0.0,>=4.9.1->deep-translator) (4.15.0)
+  OUT: Requirement already satisfied: charset_normalizer<4,>=2 in g:\programs\python\python312\lib\site-packages (from requests<3.0.0,>=2.23.0->deep-translator) (3.4.7)
+  OUT: Requirement already satisfied: idna<4,>=2.5 in g:\programs\python\python312\lib\site-packages (from requests<3.0.0,>=2.23.0->deep-translator) (3.18)
+  OUT: Requirement already satisfied: urllib3<3,>=1.26 in g:\programs\python\python312\lib\site-packages (from requests<3.0.0,>=2.23.0->deep-translator) (2.7.0)
+  OUT: Requirement already satisfied: certifi>=2023.5.7 in g:\programs\python\python312\lib\site-packages (from requests<3.0.0,>=2.23.0->deep-translator) (2026.6.17)
+  OUT: Using cached deep_translator-1.11.4-py3-none-any.whl (42 kB)
+  OUT: Installing collected packages: deep-translator
+  OUT: Successfully installed deep-translator-1.11.4
+  ERR: WARNING: The scripts deep-translator.exe and dt.exe are installed in 'G:\Programs\Python\Python312\Scripts' which is not on PATH.
+  ERR:   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  ERR: 
+  ERR: [notice] A new release of pip is available: 25.0.1 -> 26.1.2
+  ERR: [notice] To update, run: G:\Programs\Python\Python312\python.exe -m pip install --upgrade pip
+
+Installing pygame...

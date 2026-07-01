@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能爬虫与学习系统 v2.0</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+    min-height: 100vh;
+    color: #333;
+}
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.header h1 { font-size: 2.5em; margin-bottom: 10px; }
+.header p { font-size: 1.1em; opacity: 0.95; }
+.tabs {
+    display: flex;
+    justify-content: center;
+    background: rgba(255,255,255,0.95);
+    gap: 5px;
+    padding: 0;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.tab-btn {
+    padding: 18px 25px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 15px;
+    color: #555;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+}
+.tab-btn:hover { background: #f0f4ff; color: #667eea; }
+.tab-btn.active {
+    background: #667eea;
+    color: white;
+    border-bottom: 3px solid #764ba2;
+}
+.tab-btn .icon { margin-right: 8px; }
+.container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+.tab-content {
+    display: none;
+    background: rgba(255,255,255,0.98);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+.tab-content.active { display: block; }
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #eef2ff;
+}
+.card-title {
+    font-size: 1.3em;
+    color: #667eea;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e7ff;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #fafbff;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-secondary {
+    background: #f0f4ff;
+    color: #667eea;
+    border: 2px solid #e0e7ff;
+}
+.btn-secondary:hover { background: #e0e7ff; }
+.btn-success { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+.btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(17,153,142,0.4); }
+.btn-warning { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; }
+.btn-warning:hover { transform: translateY(-2px); }
+.progress-bar {
+    background: #e0e7ff;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 24px;
+    margin: 15px 0;
+}
+.progress-fill {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-running { background: #fff3cd; color: #856404; }
+.status-completed { background: #d4edda; color: #155724; }
+.status-pending { background: #d1ecf1; color: #0c5460; }
+.status-failed { background: #f8d7da; color: #721c24; }
+.result-card {
+    background: #fafbff;
+    border: 1px solid #e0e7ff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: all 0.3s;
+}
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102,126,234,0.15);
+    border-color: #667eea;
+}
+.result-title {
+    font-size: 1.1em;
+    color: #667eea;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.result-url {
+    font-size: 12px;
+    color: #11998e;
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+.result-url a { color: #11998e; text-decoration: none; }
+.result-url a:hover { text-decoration: underline; }
+.result-content {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+.result-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+.meta-tag {
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: #e0e7ff;
+    color: #667eea;
+}
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.6em; }
+    .tab-btn { padding: 12px 15px; font-size: 13px; }
+    .container { padding: 10px; }
+    .tab-content { padding: 15px; }
+}
+.agent-panel {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.agent-panel h3 { margin-bottom: 15px; font-size: 1.2em; }
+.agent-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+.agent-stat {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+.agent-stat-label { font-size: 12px; opacity: 0.9; }
+.agent-stat-value { font-size: 24px; font-weight: 700; margin-top: 5px; }
+.policy-bar {
+    background: rgba(255,255,255,0.2);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+.policy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f093fb, #f5576c);
+    border-radius: 4px;
+    transition: width 0.5s;
+}
+.translate-box {
+    background: #fafbff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+.translate-word {
+    font-size: 2em;
+    color: #667eea;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.translate-phonetic {
+    color: #11998e;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+.translate-section {
+    margin-bottom: 15px;
+}
+.translate-section h4 {
+    color: #764ba2;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+.translate-section p, .translate-section li {
+    color: #555;
+    line-height: 1.8;
+}
+.example-item {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid #667eea;
+}
+.example-en { color: #333; font-weight: 500; }
+.example-cn { color: #777; margin-top: 3px; }
+.tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #f0f4ff;
+    color: #667eea;
+    border-radius: 12px;
+    font-size: 12px;
+    margin: 2px 5px 2px 0;
+}
+.tag-synonym { background: #d4edda; color: #155724; }
+.tag-antonym { background: #f8d7da; color: #721c24; }
+.book-card, .video-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #667eea;
+    transition: all 0.3s;
+}
+.book-card:hover, .video-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(102,126,234,0.2);
+}
+.book-title, .video-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+.book-author, .video-author {
+    color: #764ba2;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.book-desc, .video-desc {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+.rating { color: #ffc107; font-weight: 600; }
+.learning-stage {
+    background: linear-gradient(135deg, #f0f4ff, #e0e7ff);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-left: 4px solid #764ba2;
+}
+.stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.stage-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #667eea;
+}
+.stage-duration {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+.topic-item {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topic-name { color: #333; font-weight: 500; }
+.topic-hours { color: #11998e; font-size: 12px; }
+.practice-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e0e7ff;
+}
+.practice-title {
+    font-size: 1em;
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.practice-difficulty {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+.difficulty-easy { background: #d4edda; color: #155724; }
+.difficulty-medium { background: #fff3cd; color: #856404; }
+.difficulty-hard { background: #f8d7da; color: #721c24; }
+.code-block {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    margin-top: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+.hint-list {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.8;
+    padding-left: 20px;
+    margin-top: 8px;
+}
+.daily-plan-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 80px;
+    gap: 12px;
+    align-items: center;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+.day-number {
+    background: #667eea;
+    color: white;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.day-hours {
+    text-align: right;
+    color: #11998e;
+    font-weight: 600;
+    font-size: 13px;
+}
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #999;
+}
+.empty-state-icon { font-size: 4em; margin-bottom: 15px; }
+.highlight {
+    background: #fff3cd;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+.disclaimer {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.disclaimer strong { color: #721c24; }
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🕷️ 智能爬虫与学习系统 v2.0</h1>
+    <p>基于强化学习 + 神经网络的全网智能爬取 · 多维度翻译 · 书籍视频搜索 · 智能学习助手</p>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('crawler')"><span class="icon">🔍</span>智能全网爬虫</button>
+    <button class="tab-btn" onclick="switchTab('translate')"><span class="icon">📖</span>多维度翻译</button>
+    <button class="tab-btn" onclick="switchTab('books')"><span class="icon">📚</span>书籍资源搜索</button>
+    <button class="tab-btn" onclick="switchTab('videos')"><span class="icon">🎬</span>教学视频搜索</button>
+    <button class="tab-btn" onclick="switchTab('learning')"><span class="icon">🎯</span>智能学习助手</button>
+    <button class="tab-btn" onclick="switchTab('agent')"><span class="icon">🧠</span>神经网络状态</button>
+</div>
+
+<div class="container">
+
+    <div class="disclaimer">
+        <strong>⚠️ 重要声明：</strong>本系统仅供<strong>合法学习研究</strong>使用。<br>
+        严禁用于破解网站、盗取账号密码、获取他人隐私信息、盗版书籍/视频下载等<strong>非法行为</strong>。
+        使用本系统请遵守目标网站的robots.txt协议及相关法律法规。
+    </div>
+
+    <div id="crawler" class="tab-content active">
+        <div class="grid-2">
+            <div>
+                <div class="card">
+                    <div class="card-title">🎯 爬取任务配置</div>
+                    <div class="form-group">
+                        <label>目标信息关键词（用空格分隔多个关键词）</label>
+                        <textarea id="targetInfo" rows="3" placeholder="例如：Python 人工智能 教程 实践"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>最大爬取页数</label>
+                            <input type="number" id="maxPages" value="50" min="5" max="500">
+                        </div>
+                        <div class="form-group">
+                            <label>最大爬取深度</label>
+                            <input type="number" id="maxDepth" value="3" min="1" max="10">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="startCrawl()" id="startBtn">
+                        ▶️ 开始智能爬取
+                    </button>
+                    <button class="btn btn-secondary" onclick="refreshAgentStatus()" style="margin-left:10px;">
+                        🔄 刷新智能体状态
+                    </button>
+                </div>
+
+                <div class="agent-panel" id="agentPanel">
+                    <h3>🧠 智能体实时状态</h3>
+                    <div id="agentStatusContent">
+                        <p style="opacity:0.9;">正在加载智能体状态...</p>
+                    </div>
+                </div>
+
+                <div class="card" id="taskStatusCard" style="display:none;">
+                    <div class="card-title">📋 当前任务状态</div>
+                    <div id="taskStatusContent"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card">
+                    <div class="card-title">📊 爬取结果</div>
+                    <div id="crawlResults">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <p>输入关键词并点击"开始智能爬取"<br>系统会自动学习并优化爬取策略</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="translate" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 多维度智能翻译词典</div>
+            <div class="form-row">
+                <div class="form-group" style="flex:3;">
+                    <label>输入单词或短语（支持中英文）</label>
+                    <input type="text" id="translateWord" placeholder="例如：algorithm、python、你好、学习" onkeypress="if(event.key==='Enter')doTranslate()">
+                </div>
+                <div class="form-group">
+                    <label>目标语言</label>
+                    <select id="targetLang">
+                        <option value="zh">中文</option>
+                        <option value="en">英文</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="doTranslate()">🔎 翻译查询</button>
+            <button class="btn btn-success" onclick="getWordOfDay()" style="margin-left:10px;">📅 每日一词</button>
+        </div>
+        <div id="translateResult"></div>
+    </div>
+
+    <div id="books" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 书籍资源搜索（合法开源资源）</div>
+            <div class="form-group">
+                <label>搜索书籍（书名、作者或关键词）</label>
+                <input type="text" id="bookQuery" placeholder="例如：Python、算法导论、机器学习" onkeypress="if(event.key==='Enter')searchBooks()">
+            </div>
+            <button class="btn btn-primary" onclick="searchBooks()">🔍 搜索书籍</button>
+            <button class="btn btn-warning" onclick="getLearningPathBooks()" style="margin-left:10px;">
+                🎯 查看学习路径推荐书籍
+            </button>
+        </div>
+        <div id="bookResults">
+            <div class="empty-state">
+                <div class="empty-state-icon">📚</div>
+                <p>输入书名或关键词搜索书籍<br>支持Open Library、Google Books等合法平台</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="videos" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎬 教学视频搜索（公开平台）</div>
+            <div class="form-group">
+                <label>搜索视频（课程名、技能）</label>
+                <input type="text" id="videoQuery" placeholder="例如：Python入门、算法、深度学习" onkeypress="if(event.key==='Enter')searchVideos()">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>难度级别</label>
+                    <select id="videoLevel">
+                        <option value="">全部</option>
+                        <option value="beginner">入门级</option>
+                        <option value="intermediate">中级</option>
+                        <option value="advanced">高级</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>筛选</label>
+                    <select id="videoFree">
+                        <option value="false">全部视频</option>
+                        <option value="true">仅免费</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="searchVideos()">🔍 搜索视频</button>
+        </div>
+        <div id="videoResults">
+            <div class="empty-state">
+                <div class="empty-state-icon">🎬</div>
+                <p>输入关键词搜索教学视频<br>支持B站、YouTube、Coursera等平台</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="learning" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎯 智能学习助手</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>选择要学习的技能</label>
+                    <select id="skillSelect" onchange="loadSkillInfo()">
+                        <option value="">-- 请选择技能 --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>学习级别</label>
+                    <select id="skillLevel">
+                        <option value="beginner">入门</option>
+                        <option value="intermediate">进阶</option>
+                        <option value="advanced">高级</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>每日学习小时</label>
+                    <input type="number" id="hoursPerDay" value="2" min="1" max="12">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="generateLearningPlan()">📋 生成学习计划</button>
+            <button class="btn btn-success" onclick="getPracticeExamples()" style="margin-left:10px;">
+                💻 获取实践例子
+            </button>
+            <button class="btn btn-warning" onclick="getKnowledgeGraph()" style="margin-left:10px;">
+                🕸️ 知识图谱
+            </button>
+        </div>
+        <div id="skillInfo"></div>
+        <div id="learningPlanResult"></div>
+        <div id="practiceResult"></div>
+    </div>
+
+    <div id="agent" class="tab-content">
+        <div class="card">
+            <div class="card-title">🧠 神经网络与强化学习状态</div>
+            <button class="btn btn-primary" onclick="loadFullAgentStatus()">🔄 刷新完整状态</button>
+        </div>
+        <div id="fullAgentStatus"></div>
+        <div class="card">
+            <div class="card-title">📋 历史任务列表</div>
+            <button class="btn btn-secondary" onclick="loadTaskList()">🔄 刷新任务列表</button>
+            <div id="taskList" style="margin-top:15px;"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>智能爬虫与学习系统 v2.0 | 项目位置：G盘 | 所有数据存储：G盘（不占用C盘空间）</p>
+    <p style="margin-top:8px;">⚠️ 仅供合法学习研究使用 | 请遵守相关法律法规</p>
+</div>
+
+<script>
+const API_BASE = '';
+let currentTaskId = null;
+let pollTimer = null;
+
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+
+    if (tabId === 'agent') loadFullAgentStatus();
+    if (tabId === 'learning') loadSkills();
+}
+
+async function apiCall(path, method = 'GET', body = null) {
+    try {
+        const options = {
+            method: method,
+            headers: { 'Content-Type': 'application/json' }
+        };
+        if (body) options.body = JSON.stringify(body);
+        const res = await fetch(API_BASE + path, options);
+        const data = await res.json();
+        return data;
+    } catch (e) {
+        return { error: true, message: '请求失败: ' + e.message };
+    }
+}
+
+async function startCrawl() {
+    const target = document.getElementById('targetInfo').value.trim();
+    if (!target) { alert('请输入目标信息关键词'); return; }
+    const maxPages = parseInt(document.getElementById('maxPages').value);
+    const maxDepth = parseInt(document.getElementById('maxDepth').value);
+    const btn = document.getElementById('startBtn');
+    btn.disabled = true; btn.textContent = '⏳ 正在启动...';
+
+    const result = await apiCall('/api/crawl/start', 'POST', {
+        target_info: target, max_pages: maxPages, max_depth: maxDepth
+    });
+
+    if (result.task_id) {
+        currentTaskId = result.task_id;
+        document.getElementById('taskStatusCard').style.display = 'block';
+        pollTaskStatus();
+    } else {
+        alert('启动失败: ' + JSON.stringify(result));
+        btn.disabled = false; btn.textContent = '▶️ 开始智能爬取';
+    }
+}
+
+async function pollTaskStatus() {
+    if (!currentTaskId) return;
+    const status = await apiCall(`/api/crawl/status/${currentTaskId}`);
+    renderTaskStatus(status);
+    await refreshAgentStatus();
+
+    if (status.status === 'running' || status.status === 'pending') {
+        pollTimer = setTimeout(pollTaskStatus, 2000);
+    } else if (status.status === 'completed') {
+        clearTimeout(pollTimer);
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('startBtn').textContent = '▶️ 开始智能爬取';
+        const fullResult = await apiCall(`/api/crawl/result/${currentTaskId}`);
+        renderCrawlResults(fullResult);
+    } else if (status.status === 'failed') {
+        clearTimeout(pollTimer);
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('startBtn').textContent = '▶️ 开始智能爬取';
+    }
+}
+
+function renderTaskStatus(status) {
+    const html = `
+        <p><strong>任务ID:</strong> ${status.task_id}</p>
+        <p><strong>状态:</strong> <span class="status-badge status-${status.status}">${getStatusText(status.status)}</span></p>
+        <p><strong>已获取结果:</strong> ${status.total_results || 0} 条</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:${Math.min((status.progress?.updates || 0) / (status.progress?.max_pages || 50) * 100, 100)}%">
+                ${status.progress?.updates || 0} / ${status.progress?.max_pages || 50}
+            </div>
+        </div>
+    `;
+    document.getElementById('taskStatusContent').innerHTML = html;
+    if (status.results && status.results.length > 0) {
+        renderCrawlResults({ results: status.results });
+    }
+}
+
+function getStatusText(s) {
+    const m = { pending: '等待中', running: '爬取中', completed: '已完成', failed: '失败' };
+    return m[s] || s;
+}
+
+function renderCrawlResults(data) {
+    const results = data.results || [];
+    if (results.length === 0) {
+        document.getElementById('crawlResults').innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">⏳</div>
+                <p>正在爬取中，暂无结果...</p>
+            </div>`;
+        return;
+    }
+
+    const html = `<p style="margin-bottom:15px;"><strong>共找到 ${results.length} 条结果</strong></p>` +
+        results.slice(0, 50).map(r => `
+        <div class="result-card">
+            <div class="result-title">${escapeHtml(r.title || '无标题')}</div>
+            <div class="result-url"><a href="${r.url}" target="_blank">${escapeHtml(r.url)}</a></div>
+            <div class="result-content">${escapeHtml((r.content || '').substring(0, 300))}${r.content && r.content.length > 300 ? '...' : ''}</div>
+            <div class="result-meta">
+                ${r.category ? `<span class="meta-tag">📂 ${escapeHtml(r.category)}</span>` : ''}
+                ${r.category_confidence ? `<span class="meta-tag">🎯 ${(r.category_confidence * 100).toFixed(0)}% 匹配</span>` : ''}
+                ${r.relevance_score ? `<span class="meta-tag">⭐ 相关度 ${(r.relevance_score * 100).toFixed(0)}%</span>` : ''}
+                ${r.smart_score !== undefined ? `<span class="meta-tag">🧠 智能评分 ${(r.smart_score * 100).toFixed(0)}</span>` : ''}
+                ${r.keywords && r.keywords.length ? r.keywords.slice(0,3).map(k => `<span class="meta-tag">#${escapeHtml(k)}</span>`).join('') : ''}
+            </div>
+        </div>
+    `).join('');
+    document.getElementById('crawlResults').innerHTML = html;
+}
+
+async function refreshAgentStatus() {
+    const status = await apiCall('/api/agent/status');
+    if (status.rl_agent) {
+        const rl = status.rl_agent;
+        const policy = status.current_policy || {};
+        const policyHtml = Object.entries(policy).map(([k,v]) => `
+            <div style="margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <span>${getStrategyName(k)}</span>
+                    <span>${(v*100).toFixed(0)}%</span>
+                </div>
+                <div class="policy-bar"><div class="policy-fill" style="width:${v*100}%"></div></div>
+            </div>
+        `).join('');
+
+        document.getElementById('agentStatusContent').innerHTML = `
+            <div class="agent-stats">
+                <div class="agent-stat">
+                    <div class="agent-stat-label">累计奖励</div>
+                    <div class="agent-stat-value">${(rl.total_reward || 0).toFixed(1)}</div>
+                </div>
+                <div class="agent-stat">
+                    <div class="agent-stat-label">学习次数</div>
+                    <div class="agent-stat-value">${rl.training_count || 0}</div>
+                </div>
+                <div class="agent-stat">
+                    <div class="agent-stat-label">探索率 ε</div>
+                    <div class="agent-stat-value">${(rl.epsilon || 0).toFixed(3)}</div>
+                </div>
+                <div class="agent-stat">
+                    <div class="agent-stat-label">Q表大小</div>
+                    <div class="agent-stat-value">${rl.q_table_size || 0}</div>
+                </div>
+            </div>
+            <div style="margin-top:20px;">
+                <h4 style="margin-bottom:12px;">📊 当前策略偏好</h4>
+                ${policyHtml}
+            </div>
+        `;
+    }
+}
+
+function getStrategyName(key) {
+    const m = {
+        bfs: '🌐 广度优先', dfs: '🔍 深度爬取', keyword_focus: '🎯 关键词聚焦',
+        domain_restrict: '🏠 域名限制', random_explore: '🎲 随机探索', backtrack: '↩️ 回溯搜索'
+    };
+    return m[key] || key;
+}
+
+async function doTranslate() {
+    const word = document.getElementById('translateWord').value.trim();
+    if (!word) { alert('请输入要翻译的单词'); return; }
+    const lang = document.getElementById('targetLang').value;
+    document.getElementById('translateResult').innerHTML = '<div class="card"><p>⏳ 正在翻译...</p></div>';
+    const result = await apiCall(`/api/translate/${encodeURIComponent(word)}?target_lang=${lang}`);
+    renderTranslateResult(result);
+}
+
+async function getWordOfDay() {
+    const result = await apiCall('/api/word-of-the-day');
+    if (result.data) {
+        document.getElementById('translateWord').value = result.data.word;
+        renderTranslateResult({ translation: result.data.translation, query: result.data.word });
+    }
+}
+
+function renderTranslateResult(data) {
+    if (!data || !data.translation) {
+        document.getElementById('translateResult').innerHTML = '<div class="card"><p>翻译失败</p></div>';
+        return;
+    }
+    const t = data.translation;
+    const html = `
+        <div class="translate-box">
+            <div class="translate-word">${escapeHtml(t.word || data.query || '')}</div>
+            ${t.pinyin ? `<div style="color:#764ba2;margin-bottom:10px;">📝 拼音: ${escapeHtml(t.pinyin)}</div>` : ''}
+            <div class="translate-phonetic">
+                ${t.phonetic ? '🔊 美音 ' + escapeHtml(t.phonetic) : ''}
+                ${t.phonetic_uk ? '　🎧 英音 ' + escapeHtml(t.phonetic_uk) : ''}
+            </div>
+
+            <div class="translate-section">
+                <h4>📖 中文释义</h4>
+                <p><strong>${escapeHtml(t.meaning_cn || '无')}</strong></p>
+            </div>
+
+            <div class="translate-section">
+                <h4>📘 英文解释</h4>
+                <p>${escapeHtml(t.meaning_en || '无')}</p>
+            </div>
+
+            ${t.part_of_speech && t.part_of_speech.length ? `
+            <div class="translate-section">
+                <h4>✏️ 词性</h4>
+                <p>${t.part_of_speech.map(p => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</p>
+            </div>` : ''}
+
+            ${t.etymology ? `
+            <div class="translate-section">
+                <h4>🌱 词源</h4>
+                <p>${escapeHtml(t.etymology)}</p>
+            </div>` : ''}
+
+            ${t.examples && t.examples.length ? `
+            <div class="translate-section">
+                <h4>💬 例句</h4>
+                ${t.examples.map(e => `
+                    <div class="example-item">
+                        <div class="example-en">${escapeHtml(e.en || '')}</div>
+                        ${e.cn ? `<div class="example-cn">${escapeHtml(e.cn)}</div>` : ''}
+                    </div>
+                `).join('')}
+            </div>` : ''}
+
+            ${t.synonyms && t.synonyms.length ? `
+            <div class="translate-section">
+                <h4>✅ 同义词</h4>
+                <p>${t.synonyms.map(s => `<span class="tag tag-synonym">${escapeHtml(s)}</span>`).join('')}</p>
+            </div>` : ''}
+
+            ${t.antonyms && t.antonyms.length ? `
+            <div class="translate-section">
+                <h4>❌ 反义词</h4>
+                <p>${t.antonyms.map(a => `<span class="tag tag-antonym">${escapeHtml(a)}</span>`).join('')}</p>
+            </div>` : ''}
+
+            ${t.collocations && t.collocations.length ? `
+            <div class="translate-section">
+                <h4>🔗 常用搭配</h4>
+                <p>${t.collocations.map(c => `<span class="tag">${escapeHtml(c)}</span>`).join('')}</p>
+            </div>` : ''}
+
+            ${t.source ? `<div style="font-size:12px;color:#999;margin-top:15px;">来源: ${escapeHtml(t.source)} ${t.from_cache ? '(缓存)' : ''}</div>` : ''}
+        </div>
+    `;
+    document.getElementById('translateResult').innerHTML = html;
+}
+
+async function searchBooks() {
+    const query = document.getElementById('bookQuery').value.trim();
+    if (!query) { alert('请输入搜索关键词'); return; }
+    document.getElementById('bookResults').innerHTML = '<div class="card"><p>⏳ 正在搜索书籍...</p></div>';
+    const result = await apiCall(`/api/books/search?query=${encodeURIComponent(query)}`);
+    renderBookResults(result);
+}
+
+async function getLearningPathBooks() {
+    const query = document.getElementById('bookQuery').value.trim() || 'python';
+    const result = await apiCall(`/api/books/learning-path/${encodeURIComponent(query)}`);
+    if (result.data) {
+        let html = `<div class="card"><div class="card-title">🎯 ${escapeHtml(result.data.topic || '')} 学习路径</div>`;
+        html += `<p><strong>预计学习时长:</strong> ${escapeHtml(result.data.duration || '')}</p>`;
+        (result.data.stages || []).forEach(s => {
+            html += `
+                <div class="learning-stage" style="margin-top:15px;">
+                    <div class="stage-header">
+                        <span class="stage-title">阶段 ${s.stage}: ${escapeHtml(s.title)}</span>
+                        <span class="stage-duration">${escapeHtml(s.duration)}</span>
+                    </div>
+                    <h4 style="margin:10px 0;">📚 推荐书籍:</h4>
+                    ${s.books.map(b => `<span class="tag">📖 ${escapeHtml(b)}</span>`).join('')}
+                    <h4 style="margin:10px 0;">📋 学习主题:</h4>
+                    ${s.topics.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+                </div>`;
+        });
+        html += '</div>';
+        document.getElementById('bookResults').innerHTML = html;
+    }
+}
+
+function renderBookResults(data) {
+    if (!data.data || !data.data.results || data.data.results.length === 0) {
+        document.getElementById('bookResults').innerHTML = `<div class="card"><p>未找到相关书籍</p></div>`;
+        return;
+    }
+    const books = data.data.results;
+    document.getElementById('bookResults').innerHTML = `<p style="color:white;margin-bottom:15px;">共找到 ${data.data.total_results} 本相关书籍</p>` +
+        books.map(b => `
+        <div class="book-card">
+            <div class="book-title">📖 ${escapeHtml(b.title)}</div>
+            <div class="book-author">
+                ✍️ ${escapeHtml(b.author || '未知作者')}
+                ${b.year ? `　📅 ${escapeHtml(b.year)}` : ''}
+                ${b.pages ? `　📄 ${escapeHtml(b.pages)}页` : ''}
+                ${b.rating ? `　<span class="rating">⭐ ${b.rating.toFixed(1)}</span>` : ''}
+            </div>
+            <div class="book-desc">${escapeHtml((b.description || '').toString().substring(0, 200))}</div>
+            <div style="margin-bottom:10px;">
+                ${(b.topics || []).slice(0,5).map(t => `<span class="tag">${escapeHtml(t.toString())}</span>`).join('')}
+            </div>
+            <div>
+                <a href="${b.source_url || '#'}" target="_blank" class="btn btn-secondary" style="text-decoration:none;font-size:13px;">
+                    🔗 查看详情 (${escapeHtml(b.source || '')})
+                </a>
+                ${b.difficulty ? `<span class="difficulty-${b.difficulty}" style="margin-left:10px;padding:4px 10px;border-radius:10px;font-size:12px;">${getDifficultyText(b.difficulty)}</span>` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function getDifficultyText(d) {
+    return { beginner: '入门', intermediate: '进阶', advanced: '高级' }[d] || d;
+}
+
+async function searchVideos() {
+    const query = document.getElementById('videoQuery').value.trim();
+    if (!query) { alert('请输入搜索关键词'); return; }
+    const level = document.getElementById('videoLevel').value;
+    const freeOnly = document.getElementById('videoFree').value === 'true';
+    let url = `/api/videos/search?query=${encodeURIComponent(query)}&free_only=${freeOnly}`;
+    if (level) url += `&level=${level}`;
+    document.getElementById('videoResults').innerHTML = '<div class="card"><p>⏳ 正在搜索视频...</p></div>';
+    const result = await apiCall(url);
+    renderVideoResults(result);
+}
+
+function renderVideoResults(data) {
+    if (!data.data || !data.data.results || data.data.results.length === 0) {
+        document.getElementById('videoResults').innerHTML = `<div class="card"><p>未找到相关视频</p></div>`;
+        return;
+    }
+    const videos = data.data.results;
+    document.getElementById('videoResults').innerHTML = `<p style="color:white;margin-bottom:15px;">共找到 ${data.data.total_results} 个相关视频</p>` +
+        videos.map(v => `
+        <div class="video-card">
+            <div class="video-title">🎬 ${escapeHtml(v.title)}</div>
+            <div class="video-author">
+                👤 ${escapeHtml(v.author || '未知')}
+                ${v.platform ? `　📺 ${escapeHtml(v.platform)}` : ''}
+                ${v.views ? `　👁️ ${escapeHtml(v.views.toString())}` : ''}
+                ${v.duration ? `　⏱️ ${escapeHtml(v.duration.toString())}` : ''}
+                ${v.rating ? `　<span class="rating">⭐ ${v.rating.toFixed(1)}</span>` : ''}
+            </div>
+            <div class="video-desc">${escapeHtml((v.description || '').toString().substring(0, 200))}</div>
+            <div style="margin-bottom:10px;">
+                ${(v.topics || []).slice(0,5).map(t => `<span class="tag">${escapeHtml(t.toString())}</span>`).join('')}
+                ${v.free ? '<span class="tag tag-synonym">🆓 免费</span>' : '<span class="tag tag-antonym">💎 付费</span>'}
+            </div>
+            <a href="${v.url || '#'}" target="_blank" class="btn btn-primary" style="text-decoration:none;font-size:13px;">
+                ▶️ 立即观看
+            </a>
+            ${v.level ? `<span class="difficulty-${v.level}" style="margin-left:10px;padding:4px 10px;border-radius:10px;font-size:12px;">${getDifficultyText(v.level)}</span>` : ''}
+        </div>
+    `).join('');
+}
+
+async function loadSkills() {
+    const result = await apiCall('/api/learning/skills');
+    if (result.data && result.data.skills) {
+        const select = document.getElementById('skillSelect');
+        select.innerHTML = '<option value="">-- 请选择技能 --</option>' +
+            result.data.skills.map(s => `<option value="${s.key}">${escapeHtml(s.name)} (${s.key})</option>`).join('');
+    }
+}
+
+async function loadSkillInfo() {
+    const skill = document.getElementById('skillSelect').value;
+    if (!skill) { document.getElementById('skillInfo').innerHTML = ''; return; }
+    const result = await apiCall(`/api/learning/skill/${encodeURIComponent(skill)}`);
+    if (result.data && result.data.found) {
+        const s = result.data.skill;
+        document.getElementById('skillInfo').innerHTML = `
+            <div class="card">
+                <div class="card-title">📖 ${escapeHtml(s.name)}</div>
+                <p><strong>概述:</strong> ${escapeHtml(s.overview)}</p>
+                <p style="margin-top:10px;"><strong>前置知识:</strong> ${s.prerequisites.map(p => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</p>
+            </div>`;
+    }
+}
+
+async function generateLearningPlan() {
+    const skill = document.getElementById('skillSelect').value;
+    if (!skill) { alert('请先选择技能'); return; }
+    const level = document.getElementById('skillLevel').value;
+    const hours = parseInt(document.getElementById('hoursPerDay').value);
+    document.getElementById('learningPlanResult').innerHTML = '<div class="card"><p>⏳ 正在生成学习计划...</p></div>';
+    const result = await apiCall(`/api/learning/plan/${encodeURIComponent(skill)}?level=${level}&hours_per_day=${hours}`);
+    renderLearningPlan(result);
+}
+
+function renderLearningPlan(data) {
+    if (!data.data || !data.data.found) {
+        document.getElementById('learningPlanResult').innerHTML = '<div class="card"><p>生成失败</p></div>';
+        return;
+    }
+    const d = data.data;
+    let html = `
+        <div class="card">
+            <div class="card-title">📋 ${escapeHtml(d.skill)} 学习计划</div>
+            <div class="form-row">
+                <div class="form-group"><label>学习周期</label><strong>${escapeHtml(d.duration)}</strong></div>
+                <div class="form-group"><label>预计总学时</label><strong>${d.total_hours} 小时</strong></div>
+                <div class="form-group"><label>预计天数</label><strong>${d.estimated_days} 天</strong></div>
+                <div class="form-group"><label>每日学习</label><strong>${d.hours_per_day} 小时</strong></div>
+            </div>
+        </div>`;
+
+    (d.topics || []).forEach(t => {
+        html += `
+            <div class="learning-stage">
+                <div class="stage-header">
+                    <span class="stage-title">📚 ${escapeHtml(t.name)}</span>
+                    <span class="stage-duration">${t.hours} 小时</span>
+                </div>
+                <p style="color:#666;">${escapeHtml(t.description)}</p>
+            </div>`;
+    });
+
+    if (d.daily_plan && d.daily_plan.length) {
+        html += `<div class="card"><div class="card-title">📅 每日学习安排 (前30天)</div>`;
+        d.daily_plan.slice(0, 30).forEach(item => {
+            html += `
+                <div class="daily-plan-item">
+                    <div class="day-number">Day ${item.day}</div>
+                    <div>${escapeHtml(item.topic)}<br><small style="color:#999;">${escapeHtml(item.description)}</small></div>
+                    <div class="day-hours">${item.hours}h</div>
+                </div>`;
+        });
+        if (d.daily_plan.length > 30) {
+            html += `<p style="text-align:center;color:#999;margin-top:15px;">... 还有 ${d.daily_plan.length - 30} 天的安排</p>`;
+        }
+        html += '</div>';
+    }
+
+    if (d.practice_projects && d.practice_projects.length) {
+        html += `<div class="card"><div class="card-title">💻 实践项目</div>`;
+        d.practice_projects.forEach(p => {
+            html += `
+                <div class="practice-card">
+                    <div class="practice-title">🎯 ${escapeHtml(p.title)}</div>
+                    <span class="practice-difficulty difficulty-${p.difficulty}">${{easy:'简单',medium:'中等',hard:'困难'}[p.difficulty] || p.difficulty}</span>
+                    <p style="color:#666;font-size:13px;margin-top:8px;">${escapeHtml(p.description)}</p>
+                </div>`;
+        });
+        html += '</div>';
+    }
+
+    if (d.resources) {
+        html += `
+            <div class="card">
+                <div class="card-title">🔗 学习资源</div>
+                <p><strong>📘 官方文档:</strong> <a href="${d.resources.official_docs}" target="_blank">${escapeHtml(d.resources.official_docs)}</a></p>
+                <p style="margin-top:10px;"><strong>📚 推荐书籍:</strong> ${d.resources.recommended_books.map(b => `<span class="tag">${escapeHtml(b)}</span>`).join('')}</p>
+                <p style="margin-top:10px;"><strong>💬 社区:</strong> ${d.resources.communities.map(c => `<span class="tag">${escapeHtml(c)}</span>`).join('')}</p>
+                <p style="margin-top:10px;"><strong>🛠️ 工具:</strong> ${d.resources.tools.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</p>
+            </div>`;
+    }
+
+    document.getElementById('learningPlanResult').innerHTML = html;
+}
+
+async function getPracticeExamples() {
+    const skill = document.getElementById('skillSelect').value;
+    if (!skill) { alert('请先选择技能'); return; }
+    const result = await apiCall(`/api/learning/practice/${encodeURIComponent(skill)}`);
+    if (result.data && result.data.found) {
+        let html = `<div class="card"><div class="card-title">💻 ${escapeHtml(result.data.skill)} 实践例子 (共 ${result.data.total_examples} 个)</div>`;
+        (result.data.examples || []).forEach(p => {
+            html += `
+                <div class="practice-card">
+                    <div class="practice-title">🎯 ${escapeHtml(p.title)}</div>
+                    <span class="practice-difficulty difficulty-${p.difficulty}">${{easy:'简单',medium:'中等',hard:'困难'}[p.difficulty] || p.difficulty}</span>
+                    <span class="tag" style="margin-left:8px;">${escapeHtml(p.level || '')}</span>
+                    <p style="color:#666;font-size:13px;margin-top:8px;"><strong>题目描述:</strong> ${escapeHtml(p.description)}</p>
+                    ${p.hints && p.hints.length ? `
+                        <div><strong>💡 提示:</strong>
+                            <ul class="hint-list">${p.hints.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+                        </div>` : ''}
+                    ${p.solution_skeleton ? `
+                        <div><strong>📝 参考代码框架:</strong>
+                            <pre class="code-block">${escapeHtml(p.solution_skeleton)}</pre>
+                        </div>` : ''}
+                </div>`;
+        });
+        html += '</div>';
+        document.getElementById('practiceResult').innerHTML = html;
+    }
+}
+
+async function getKnowledgeGraph() {
+    const skill = document.getElementById('skillSelect').value;
+    if (!skill) { alert('请先选择技能'); return; }
+    const result = await apiCall(`/api/learning/knowledge-graph/${encodeURIComponent(skill)}`);
+    if (result.data && result.data.found) {
+        let html = `<div class="card"><div class="card-title">🕸️ ${escapeHtml(result.data.skill)} 知识图谱</div>`;
+        const nodes = result.data.nodes || [];
+        const root = nodes.find(n => n.type === 'root');
+        const levels = nodes.filter(n => n.type === 'level');
+        html += `<h3 style="margin-bottom:15px;">📖 ${root ? escapeHtml(root.label) : ''}</h3>`;
+
+        levels.forEach(lv => {
+            const topics = nodes.filter(n => n.type === 'topic' && n.id.startsWith(lv.id));
+            html += `
+                <div class="learning-stage">
+                    <div class="stage-header">
+                        <span class="stage-title">${escapeHtml(lv.label)}</span>
+                        <span class="stage-duration">${topics.length} 个知识点</span>
+                    </div>
+                    ${topics.map(t => `
+                        <div class="topic-item">
+                            <span class="topic-name">📌 ${escapeHtml(t.label)}</span>
+                            <span class="topic-hours">${t.hours || 0} 小时</span>
+                        </div>
+                    `).join('')}
+                </div>`;
+        });
+        html += '</div>';
+        document.getElementById('practiceResult').innerHTML = html;
+    }
+}
+
+async function loadFullAgentStatus() {
+    const status = await apiCall('/api/system/status');
+    const agentStatus = await apiCall('/api/agent/status');
+    let html = '';
+    if (status.modules) {
+        html += `<div class="card"><div class="card-title">📊 系统模块状态</div>`;
+        Object.entries(status.modules).forEach(([k, v]) => {
+            html += `<p><strong>${escapeHtml(k)}:</strong> ${typeof v === 'boolean' ? (v ? '✅ 运行中' : '❌ 异常') : JSON.stringify(v)}</p>`;
+        });
+        html += '</div>';
+    }
+    if (agentStatus.rl_agent) {
+        html += `<div class="card"><div class="card-title">🧠 强化学习智能体 (Q-Learning)</div>`;
+        Object.entries(agentStatus.rl_agent).forEach(([k, v]) => {
+            html += `<p><strong>${escapeHtml(k)}:</strong> ${typeof v === 'object' ? JSON.stringify(v) : v}</p>`;
+        });
+        html += '</div>';
+    }
+    if (agentStatus.neural_agent) {
+        html += `<div class="card"><div class="card-title">🔮 神经网络智能体 (PyTorch)</div>`;
+        Object.entries(agentStatus.neural_agent).forEach(([k, v]) => {
+            html += `<p><strong>${escapeHtml(k)}:</strong> ${typeof v === 'object' ? JSON.stringify(v, null, 2) : v}</p>`;
+        });
+        html += '</div>';
+    }
+    document.getElementById('fullAgentStatus').innerHTML = html;
+    await loadTaskList();
+}
+
+async function loadTaskList() {
+    const result = await apiCall('/api/tasks');
+    if (result.tasks && result.tasks.length) {
+        document.getElementById('taskList').innerHTML = result.tasks.map(t => `
+            <div class="result-card">
+                <strong>任务ID:</strong> ${escapeHtml(t.task_id)}<br>
+                <strong>目标:</strong> ${escapeHtml(t.target_info)}<br>
+                <strong>状态:</strong> <span class="status-badge status-${t.status}">${getStatusText(t.status)}</span>
+                <strong>结果数:</strong> ${t.result_count}
+            </div>
+        `).join('');
+    } else {
+        document.getElementById('taskList').innerHTML = '<p>暂无历史任务</p>';
+    }
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+refreshAgentStatus();
+setInterval(refreshAgentStatus, 10000);
+</script>
+
+</body>
+</html>

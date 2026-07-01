@@ -1,0 +1,60 @@
+============================================================
+VERIFY Python 3.12 64-bit
+Python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+Exec: G:\Programs\Python\Python312\python.exe
+sys.path[:3]:
+  G:\PycharmProjects\smart_crawler\backend
+  G:\PycharmProjects\smart_crawler
+  G:\Programs\Python\Python312\python312.zip
+
+[OK] fastapi: 0.138.2 at G:\Programs\Python\Python312\Lib\site-packages\fastapi\__init__.py
+[OK] uvicorn: 0.49.0 at G:\Programs\Python\Python312\Lib\site-packages\uvicorn\__init__.py
+[OK] pydantic: 2.13.4 at G:\Programs\Python\Python312\Lib\site-packages\pydantic\__init__.py
+[OK] aiohttp: 3.14.1 at G:\Programs\Python\Python312\Lib\site-packages\aiohttp\__init__.py
+[OK] httpx: 0.28.1 at G:\Programs\Python\Python312\Lib\site-packages\httpx\__init__.py
+[OK] bs4: 4.15.0 at G:\Programs\Python\Python312\Lib\site-packages\bs4\__init__.py
+[OK] numpy: 2.5.0 at G:\Programs\Python\Python312\Lib\site-packages\numpy\__init__.py
+[OK] requests: 2.34.2 at G:\Programs\Python\Python312\Lib\site-packages\requests\__init__.py
+[OK] lxml: 6.1.1 at G:\Programs\Python\Python312\Lib\site-packages\lxml\__init__.py
+
+--- Importing core modules ---
+[OK] rl_agent
+[OK] crawler_engine
+[OK] neural_network
+[OK] translator
+[OK] book_search
+[OK] video_search
+[OK] learning_assistant
+
+--- Smoke test each class ---
+[OK] Translator() status: {'available': True, 'dictionary_words': 10, 'etymology_entries': 8, 'features': ['发音', '音标', '词源', '同义词', '反义词', '例句', '使用说明', '每日单词']}
+[OK] BookSearchEngine() books_count: 6
+[OK] VideoSearchEngine() categories: 6
+[OK] LearningAssistant() skills: ['python', '爬虫', '机器学习']
+
+--- Importing main.py app ---
+[OK] main.app: FastAPI
+  routes: 27 endpoints
+    /openapi.json
+    /docs
+    /docs/oauth2-redirect
+    /redoc
+    /static
+    /
+    /api/crawl/start
+    /api/crawl/status/{task_id}
+    /api/crawl/result/{task_id}
+    /api/agent/status
+    /api/tasks
+    /api/translate
+    /api/translate/{word}
+    /api/word-of-the-day
+    /api/books/search
+    /api/books/search
+    /api/books/learning-path/{topic}
+    /api/videos/search
+    /api/videos/search
+    /api/learning/skills
+
+ALL TESTS PASSED!
+============================================================

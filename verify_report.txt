@@ -1,0 +1,48 @@
+======================================================================
+   智能爬虫与学习系统 - 模块验证报告
+======================================================================
+Python版本: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:13:15) [MSC v.1944 32 bit (Intel)]
+Python路径: G:\Programs\Python\Python314-32\python.exe
+工作目录: G:\PycharmProjects\smart_crawler
+
+❌ FAIL | 1. fastapi - unable to infer type for attribute "name"
+✅ PASS | 2. uvicorn - 0.22.0
+✅ PASS | 3. pydantic - 1.10.13
+❌ FAIL | 4. aiohttp - No module named 'aiohttp'
+✅ PASS | 5. beautifulsoup4
+✅ PASS | 6. numpy
+❌ FAIL | 7. httpx - No module named 'httpx'
+✅ PASS | 8. requests
+
+----------------------------------------------------------------------
+   核心模块验证
+----------------------------------------------------------------------
+❌ FAIL | 9. RL强化学习模块 - No module named 'aiohttp'
+❌ FAIL | 10. 爬虫引擎模块 - No module named 'aiohttp'
+❌ FAIL | 11. 神经网络模块 - No module named 'aiohttp'
+❌ FAIL | 12. 翻译模块 - No module named 'aiohttp'
+❌ FAIL | 13. 书籍搜索模块 - No module named 'aiohttp'
+❌ FAIL | 14. 视频搜索模块 - No module named 'aiohttp'
+❌ FAIL | 15. 学习助手模块 - No module named 'aiohttp'
+
+----------------------------------------------------------------------
+   FastAPI应用验证
+----------------------------------------------------------------------
+❌ FAIL | 16. FastAPI主应用 - cannot import name 'IncEx' from 'pydantic.main' (G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\main.py)
+
+======================================================================
+   验证结果: 5/16 项通过
+======================================================================
+
+失败项目:
+  ❌ 1. fastapi: unable to infer type for attribute "name"
+  ❌ 4. aiohttp: No module named 'aiohttp'
+  ❌ 7. httpx: No module named 'httpx'
+  ❌ 9. RL强化学习模块: No module named 'aiohttp'
+  ❌ 10. 爬虫引擎模块: No module named 'aiohttp'
+  ❌ 11. 神经网络模块: No module named 'aiohttp'
+  ❌ 12. 翻译模块: No module named 'aiohttp'
+  ❌ 13. 书籍搜索模块: No module named 'aiohttp'
+  ❌ 14. 视频搜索模块: No module named 'aiohttp'
+  ❌ 15. 学习助手模块: No module named 'aiohttp'
+  ❌ 16. FastAPI主应用: cannot import name 'IncEx' from 'pydantic.main' (G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\main.py)

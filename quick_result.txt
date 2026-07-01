@@ -1,0 +1,104 @@
+Python: G:\Programs\Python\Python314-32\python.exe
+sys.path[:5]:
+   G:\PycharmProjects\smart_crawler\backend
+   G:\PycharmProjects\smart_crawler
+   G:\Programs\Python\Python314-32\python314.zip
+   G:\Programs\Python\Python314-32\DLLs
+   G:\Programs\Python\Python314-32\Lib
+sys.path[-1]: G:\lib
+
+--- Patching pydantic ---
+pydantic version: 1.10.13
+pydantic file: G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\__init__.py
+patched pydantic.IncEx
+patched pydantic.main.IncEx
+
+--- Importing fastapi ---
+FastAPI error: unable to infer type for attribute "name"
+Traceback (most recent call last):
+  File "G:\PycharmProjects\smart_crawler\quick_test.py", line 40, in <module>
+    import fastapi
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\applications.py", line 16, in <module>
+    from fastapi import routing
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\routing.py", line 24, in <module>
+    from fastapi.dependencies.models import Dependant
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\dependencies\models.py", line 3, in <module>
+    from fastapi.security.base import SecurityBase
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\security\__init__.py", line 1, in <module>
+    from .api_key import APIKeyCookie as APIKeyCookie
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\security\api_key.py", line 3, in <module>
+    from fastapi.openapi.models import APIKey, APIKeyIn
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\openapi\models.py", line 28, in <module>
+    class Contact(BaseModel):
+    ...<5 lines>...
+            extra = "allow"
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\main.py", line 221, in __new__
+    inferred = ModelField.infer(
+        name=var_name,
+    ...<3 lines>...
+        config=config,
+    )
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 506, in infer
+    return cls(
+        name=name,
+    ...<7 lines>...
+        field_info=field_info,
+    )
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 436, in __init__
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 546, in prepare
+    self._set_default_and_type()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 578, in _set_default_and_type
+    raise errors_.ConfigError(f'unable to infer type for attribute "{self.name}"')
+pydantic.errors.ConfigError: unable to infer type for attribute "name"
+
+
+--- Importing main ---
+main error: unable to infer type for attribute "name"
+Traceback (most recent call last):
+  File "G:\PycharmProjects\smart_crawler\quick_test.py", line 53, in <module>
+    import main
+  File "G:\PycharmProjects\smart_crawler\backend\main.py", line 39, in <module>
+    from fastapi import FastAPI, HTTPException, BackgroundTasks, Query
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\applications.py", line 16, in <module>
+    from fastapi import routing
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\routing.py", line 24, in <module>
+    from fastapi.dependencies.models import Dependant
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\dependencies\models.py", line 3, in <module>
+    from fastapi.security.base import SecurityBase
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\security\__init__.py", line 1, in <module>
+    from .api_key import APIKeyCookie as APIKeyCookie
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\security\api_key.py", line 3, in <module>
+    from fastapi.openapi.models import APIKey, APIKeyIn
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\fastapi\openapi\models.py", line 28, in <module>
+    class Contact(BaseModel):
+    ...<5 lines>...
+            extra = "allow"
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\main.py", line 221, in __new__
+    inferred = ModelField.infer(
+        name=var_name,
+    ...<3 lines>...
+        config=config,
+    )
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 506, in infer
+    return cls(
+        name=name,
+    ...<7 lines>...
+        field_info=field_info,
+    )
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 436, in __init__
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 546, in prepare
+    self._set_default_and_type()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "G:\Programs\Python\Python314-32\Lib\site-packages\pydantic\fields.py", line 578, in _set_default_and_type
+    raise errors_.ConfigError(f'unable to infer type for attribute "{self.name}"')
+pydantic.errors.ConfigError: unable to infer type for attribute "name"
+
