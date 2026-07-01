@@ -739,6 +739,12 @@ async function startCrawl() {
     }
 }
 
+async function loadCrawlResultsPage(page) {
+    if (!currentTaskId) return;
+    const result = await apiCall(`/api/crawl/result/${currentTaskId}?page=${page}`);
+    renderCrawlResults(result);
+}
+
 async function pollTaskStatus() {
     if (!currentTaskId) return;
     const status = await apiCall(`/api/crawl/status/${currentTaskId}`);
@@ -773,7 +779,14 @@ function renderTaskStatus(status) {
     `;
     document.getElementById('taskStatusContent').innerHTML = html;
     if (status.results && status.results.length > 0) {
-        renderCrawlResults({ results: status.results });
+        renderCrawlResults({
+            results: status.results,
+            total_results: status.total_results,
+            page: status.page,
+            page_size: status.page_size,
+            total_pages: status.total_pages,
+            sort_by: status.sort_by
+        });
     }
 }
 
@@ -784,17 +797,63 @@ function getStatusText(s) {
 
 function renderCrawlResults(data) {
     const results = data.results || [];
+    const totalResults = data.total_results || 0;
+    
     if (results.length === 0) {
-        document.getElementById('crawlResults').innerHTML = `
-            <div class="empty-state">
-                <div class="empty-state-icon">⏳</div>
-                <p>正在爬取中，暂无结果...</p>
-            </div>`;
+        const page = data.page || 1;
+        const totalPages = data.total_pages || 1;
+        
+        if (totalResults > 0) {
+            document.getElementById('crawlResults').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p>第 ${page} 页暂无数据</p>
+                    <p style="font-size:14px;color:#999;">共 ${totalResults} 条结果，共 ${totalPages} 页</p>
+                    <button class="btn btn-secondary" onclick="loadCrawlResultsPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>
+                        返回上一页
+                    </button>
+                </div>`;
+        } else {
+            document.getElementById('crawlResults').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">⏳</div>
+                    <p>正在爬取中，暂无结果...</p>
+                </div>`;
+        }
         return;
     }
 
-    const html = `<p style="margin-bottom:15px;"><strong>共找到 ${results.length} 条结果</strong></p>` +
-        results.slice(0, 50).map(r => `
+    const page = data.page || 1;
+    const pageSize = data.page_size || 10;
+    const totalPages = data.total_pages || Math.ceil(totalResults / pageSize);
+    const sortBy = data.sort_by || 'comprehensive';
+
+    let paginationHtml = `
+        <div style="margin-top:25px;padding:15px;background:#f0f4ff;border-radius:10px;border:2px solid #e0e7ff;">
+            <div style="display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;">
+                <button class="btn btn-primary" style="padding:12px 24px;font-size:15px;font-weight:bold;" ${page <= 1 ? 'disabled' : ''} onclick="loadCrawlResultsPage(${page - 1})">
+                    ⬅️ 上一页
+                </button>
+                <div style="display:flex;align-items:center;color:#667eea;font-weight:700;font-size:16px;background:white;padding:10px 20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                    📄 第 <span style="color:#764ba2;font-size:18px;">${page}</span> / ${totalPages} 页
+                    <span style="margin-left:15px;color:#999;font-weight:normal;font-size:14px;">
+                        | ${totalResults} 条结果
+                    </span>
+                </div>
+                <button class="btn btn-primary" style="padding:12px 24px;font-size:15px;font-weight:bold;" ${page >= totalPages ? 'disabled' : ''} onclick="loadCrawlResultsPage(${page + 1})">
+                    下一页 ➡️
+                </button>
+            </div>
+        </div>`;
+
+    const html = `
+        <p style="margin-bottom:15px;">
+            <strong>共找到 ${totalResults} 条结果</strong>
+            <span style="margin-left:15px;color:#764ba2;font-size:14px;">
+                排序方式: ${sortBy === 'comprehensive' ? '综合排序' : sortBy}
+            </span>
+        </p>` +
+        results.map(r => `
         <div class="result-card">
             <div class="result-title">${escapeHtml(r.title || '无标题')}</div>
             <div class="result-url"><a href="${r.url}" target="_blank">${escapeHtml(r.url)}</a></div>
@@ -807,7 +866,7 @@ function renderCrawlResults(data) {
                 ${r.keywords && r.keywords.length ? r.keywords.slice(0,3).map(k => `<span class="meta-tag">#${escapeHtml(k)}</span>`).join('') : ''}
             </div>
         </div>
-    `).join('');
+    `).join('') + paginationHtml;
     document.getElementById('crawlResults').innerHTML = html;
 }
 

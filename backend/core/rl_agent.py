@@ -46,7 +46,17 @@ class QLearningAgent:
         
         self.actions = [
             "bfs", "dfs", "keyword_focus",
-            "domain_restrict", "random_explore", "backtrack"
+            "domain_restrict", "random_explore", "backtrack",
+            "content_analysis", "link_density", "page_rank",
+            "time_based", "site_map", "social_signal",
+            "semantic_search", "deep_crawl", "focused_crawl",
+            "ua_rotate", "proxy_switch", "delay_random",
+            "cookie_refresh", "header_spoof", "human_simulate",
+            "distributed", "cache_bypass", "captcha_bypass",
+            "content_depth", "structured_extract", "metadata_extract",
+            "media_extract", "recursive_extract", "nested_loop",
+            "multi_level", "iterative_refine", "contextual_extract",
+            "relation_graph"
         ]
         
         self.action_names = {
@@ -55,7 +65,35 @@ class QLearningAgent:
             "keyword_focus": "关键词聚焦",
             "domain_restrict": "域名限制",
             "random_explore": "随机探索",
-            "backtrack": "回溯搜索"
+            "backtrack": "回溯搜索",
+            "content_analysis": "内容分析",
+            "link_density": "链接密度",
+            "page_rank": "页面权重",
+            "time_based": "时间优先",
+            "site_map": "站点地图",
+            "social_signal": "社交信号",
+            "semantic_search": "语义搜索",
+            "deep_crawl": "深度爬取",
+            "focused_crawl": "聚焦爬取",
+            "ua_rotate": "UA轮换",
+            "proxy_switch": "代理切换",
+            "delay_random": "随机延迟",
+            "cookie_refresh": "Cookie刷新",
+            "header_spoof": "请求头伪装",
+            "human_simulate": "人类行为模拟",
+            "distributed": "分布式爬取",
+            "cache_bypass": "缓存绕过",
+            "captcha_bypass": "验证码处理",
+            "content_depth": "内容深度提取",
+            "structured_extract": "结构化提取",
+            "metadata_extract": "元数据提取",
+            "media_extract": "媒体资源提取",
+            "recursive_extract": "递归提取",
+            "nested_loop": "嵌套循环提取",
+            "multi_level": "多级提取",
+            "iterative_refine": "迭代精炼",
+            "contextual_extract": "上下文感知提取",
+            "relation_graph": "关系图提取"
         }
         
         self.total_reward = 0.0
@@ -165,6 +203,99 @@ class QLearningAgent:
             reward += 3.0
         if action == "random_explore" and self.epsilon > 0.5:
             reward += 2.0
+        if action == "content_analysis":
+            content_length = sum(len(r.get("content", "")) for r in results)
+            reward += min(content_length / 500, 5.0)
+        if action == "link_density" and len(results) > 0:
+            avg_links = sum(len(r.get("links", [])) for r in results) / max(len(results), 1)
+            reward += min(avg_links / 10, 4.0)
+        if action == "page_rank":
+            reward += len(results) * 0.8
+        if action == "time_based" and state.depth <= 2:
+            reward += 4.0
+        if action == "site_map" and len(results) > 5:
+            reward += 3.0
+        if action == "social_signal":
+            reward += len(domains) * 1.5
+        if action == "semantic_search":
+            for result in results:
+                text = f"{result.get('title', '')} {result.get('content', '')}".lower()
+                if any(kw in text for kw in keywords):
+                    reward += 2.0
+        if action == "deep_crawl" and state.depth >= 2:
+            reward += 3.0
+        if action == "focused_crawl" and len(keywords) > 0:
+            reward += 4.0
+        
+        if action == "ua_rotate":
+            success_rate = sum(1 for r in results if r.get("status_code", 200) == 200) / max(len(results), 1)
+            reward += success_rate * 6.0
+        if action == "proxy_switch":
+            reward += len(results) * 1.2
+            if len(domains) > 1:
+                reward += 3.0
+        if action == "delay_random":
+            reward += min(len(results) * 0.6, 5.0)
+        if action == "cookie_refresh":
+            valid_results = [r for r in results if r.get("content") and len(r["content"]) > 100]
+            reward += len(valid_results) * 0.8
+        if action == "header_spoof":
+            success_count = sum(1 for r in results if r.get("status_code") in [200, 301, 302])
+            reward += success_count * 0.7
+        if action == "human_simulate":
+            reward += len(results) * 0.9
+            if state.depth > 0:
+                reward += 2.0
+        if action == "distributed":
+            reward += len(domains) * 2.0
+            reward += len(results) * 0.5
+        if action == "cache_bypass":
+            new_content_count = sum(1 for r in results if r.get("content") and "cache" not in r.get("url", "").lower())
+            reward += new_content_count * 1.0
+        if action == "captcha_bypass":
+            if len(results) > 0:
+                reward += 10.0
+            else:
+                reward -= 5.0
+        
+        if action == "content_depth":
+            total_content_len = sum(len(r.get("content", "")) for r in results)
+            avg_content_len = total_content_len / max(len(results), 1)
+            reward += min(avg_content_len / 200, 8.0)
+        if action == "structured_extract":
+            struct_count = sum(1 for r in results if r.get("metadata") and len(r["metadata"]) > 0)
+            reward += struct_count * 1.5
+        if action == "metadata_extract":
+            meta_total = sum(len(r.get("metadata", {})) for r in results)
+            reward += min(meta_total / 5, 6.0)
+        if action == "media_extract":
+            media_count = sum(len(r.get("images", [])) + len(r.get("videos", [])) for r in results)
+            reward += media_count * 1.0
+        if action == "recursive_extract":
+            reward += len(results) * 1.5
+            if state.depth >= 2:
+                reward += 5.0
+        if action == "nested_loop":
+            nested_count = sum(len(r.get("links", [])) for r in results)
+            reward += min(nested_count / 5, 6.0)
+            if nested_count > 10:
+                reward += 3.0
+        if action == "multi_level":
+            reward += len(results) * 1.2
+            reward += len(domains) * 1.0
+        if action == "iterative_refine":
+            valid_count = sum(1 for r in results if r.get("content") and len(r["content"]) > 200)
+            reward += valid_count * 1.2
+        if action == "contextual_extract":
+            for result in results:
+                text = f"{result.get('title', '')} {result.get('content', '')}"
+                if len(text) > 300:
+                    reward += 2.0
+        if action == "relation_graph":
+            link_count = sum(len(r.get("links", [])) for r in results)
+            reward += min(link_count / 8, 5.0)
+            if len(domains) > 2:
+                reward += 3.0
         
         return reward
 

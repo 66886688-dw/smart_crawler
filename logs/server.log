@@ -17642,3 +17642,532 @@ Traceback (most recent call last):
     "total_queries": self.state.total_queries,
                      ^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'LearningState' object has no attribute 'total_queries'
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+Traceback (most recent call last):
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 2543, in app
+    await route.handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 1241, in handle
+    await super().handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 344, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\main.py", line 310, in get_agent_status
+    nn_status = neural_agent.get_status() if neural_agent else {"error": "Neural agent not loaded"}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\core\neural_network.py", line 303, in get_status
+    "total_queries": self.state.total_queries,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+AttributeError: 'LearningState' object has no attribute 'total_queries'
+
+Traceback (most recent call last):
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 2543, in app
+    await route.handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 1241, in handle
+    await super().handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 344, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\main.py", line 310, in get_agent_status
+    nn_status = neural_agent.get_status() if neural_agent else {"error": "Neural agent not loaded"}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\core\neural_network.py", line 303, in get_status
+    "total_queries": self.state.total_queries,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+AttributeError: 'LearningState' object has no attribute 'total_queries'
+
+Traceback (most recent call last):
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 2543, in app
+    await route.handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 1241, in handle
+    await super().handle(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\Programs\Python\Python312\Lib\site-packages\fastapi\routing.py", line 344, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\main.py", line 310, in get_agent_status
+    nn_status = neural_agent.get_status() if neural_agent else {"error": "Neural agent not loaded"}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "G:\PycharmProjects\smart_crawler\backend\core\neural_network.py", line 303, in get_status
+    "total_interactions": self.state.total_interactions,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+AttributeError: 'LearningState' object has no attribute 'total_queries'
+
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 399.00, 探索率: 0.9950
+强化学习更新 - 奖励: 638.00, 探索率: 0.9900
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 134.00, 探索率: 0.9950
+强化学习更新 - 奖励: 278.00, 探索率: 0.9900
+强化学习更新 - 奖励: 342.00, 探索率: 0.9851
+强化学习更新 - 奖励: 134.00, 探索率: 0.9801
+强化学习更新 - 奖励: 134.00, 探索率: 0.9752
+强化学习更新 - 奖励: 184.00, 探索率: 0.9704
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 76.50, 探索率: 0.9950
+强化学习更新 - 奖励: 632.00, 探索率: 0.9900
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 632.00, 探索率: 0.9950
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 632.00, 探索率: 0.9950
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+============================================================
+   智能爬虫与学习系统 v2.0 启动中...
+============================================================
+  项目位置: G:\PycharmProjects\smart_crawler
+  Python位置: G:\Programs\Python\Python312 (64位 AMD64)
+  Python版本: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+  数据存储: G:\PycharmProjects\smart_crawler\data
+  日志位置: G:\PycharmProjects\smart_crawler\logs\server.log
+
+  访问地址:
+    主页:     http://localhost:8000/
+    前端页面: http://localhost:8000/static/index.html
+    API文档:  http://localhost:8000/docs
+
+  功能模块:
+    ✓ 智能全网爬虫 (强化学习)
+    ✓ 神经网络内容理解
+    ✓ 多维度翻译词典
+    ✓ 书籍资源搜索
+    ✓ 教学视频搜索
+    ✓ 智能学习助手
+
+============================================================
+  ⚠️  本系统仅供合法学习研究使用
+============================================================
+强化学习更新 - 奖励: 632.00, 探索率: 0.9950
+强化学习更新 - 奖励: 276.00, 探索率: 0.9900

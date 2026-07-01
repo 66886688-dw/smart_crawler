@@ -300,7 +300,7 @@ class NeuralNetwork:
     def get_status(self) -> Dict:
         return {
             "available": True,
-            "total_queries": self.state.total_queries,
+            "total_interactions": self.state.total_interactions,
             "total_feedback": len(self.state.feedback_history),
             "knowledge_topics": len(self.state.knowledge_base),
             "learning_rate": self.state.learning_rate,

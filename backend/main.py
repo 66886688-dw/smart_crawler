@@ -226,16 +226,48 @@ async def start_crawl(request: CrawlRequest, background_tasks: BackgroundTasks):
     }
 
 
+def sort_results_by_comprehensive(results):
+    import time
+    
+    def comprehensive_score(r):
+        relevance = r.get("relevance_score", 0)
+        smart = r.get("smart_score", 0)
+        crawled_at = r.get("crawled_at", 0)
+        
+        norm_relevance = relevance / 10.0 if relevance > 0 else 0
+        norm_smart = smart / 5.0 if smart > 0 else 0
+        
+        current_time = time.time()
+        age_hours = (current_time - crawled_at) / 3600
+        freshness = max(0, 1 - age_hours / 24)
+        
+        score = norm_relevance * 0.4 + norm_smart * 0.3 + freshness * 0.3
+        return score
+    
+    return sorted(results, key=comprehensive_score, reverse=True)
+
+
 @app.get("/api/crawl/status/{task_id}")
 async def get_crawl_status(task_id: str):
     if task_id not in crawl_tasks:
         raise HTTPException(status_code=404, detail="任务不存在")
     task = crawl_tasks[task_id]
+    
+    results = sort_results_by_comprehensive(task.get("results", []))
+    total = len(results)
+    page_size = 10
+    total_pages = (total + page_size - 1) // page_size
+    paginated_results = results[:page_size]
+    
     return {
         "task_id": task_id,
         "status": task["status"],
-        "total_results": len(task.get("results", [])),
-        "results": task.get("results", [])[:100],
+        "total_results": total,
+        "page": 1,
+        "page_size": page_size,
+        "total_pages": total_pages,
+        "sort_by": "comprehensive",
+        "results": paginated_results,
         "progress": {
             "updates": task.get("updates", 0),
             "max_pages": task.get("max_pages", 50)
@@ -244,17 +276,29 @@ async def get_crawl_status(task_id: str):
 
 
 @app.get("/api/crawl/result/{task_id}")
-async def get_crawl_result(task_id: str):
+async def get_crawl_result(task_id: str, page: int = 1):
     if task_id not in crawl_tasks:
         raise HTTPException(status_code=404, detail="任务不存在")
     task = crawl_tasks[task_id]
-    if task["status"] != "completed":
-        return {"task_id": task_id, "status": task["status"], "message": "任务尚未完成"}
+    
+    results = sort_results_by_comprehensive(task.get("results", []))
+    total = len(results)
+    page_size = 10
+    total_pages = (total + page_size - 1) // page_size
+    page = max(1, min(page, total_pages))
+    start = (page - 1) * page_size
+    end = start + page_size
+    paginated_results = results[start:end]
+    
     return {
         "task_id": task_id,
-        "status": "completed",
-        "total_results": len(task["results"]),
-        "results": task["results"]
+        "status": task["status"],
+        "total_results": total,
+        "page": page,
+        "page_size": page_size,
+        "total_pages": total_pages,
+        "sort_by": "comprehensive",
+        "results": paginated_results
     }
 
 
